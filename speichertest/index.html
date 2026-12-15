@@ -1,0 +1,13 @@
+<!doctype html><html lang="de-AT"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Speichertest · Jugendinfos</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f0ff;color:#23213c;font:1.05rem/1.5 system-ui}main{max-width:37rem;margin:10vh auto;background:white;border-top:7px solid #6f50cb;border-radius:20px;padding:clamp(20px,5vw,44px)}small{font-weight:bold;letter-spacing:.08em;color:#583aa9}h1{line-height:1.12;font-size:2rem}input,button{padding:12px 16px;font:inherit;border:1px solid #6241bd;border-radius:10px;background:white;color:#44268e}input{width:100%;margin:8px 0 16px}button{cursor:pointer;margin:4px 0}#reload{background:#5234aa;color:white}#status{padding:14px;background:#f5f2ff;border-radius:10px}a{color:#5234aa}</style>
+<main><small>JUGENDINFOS · SPEICHERTEST</small><h1>Was merkt sich dein Browser?</h1><p>Gib ein Testwort ein und lade die Seite neu. Wenn das Wort wieder erscheint, funktioniert der lokale Speicher. Bitte keine persönlichen Daten eingeben.</p>
+<label for="word">Testwort</label><input id="word" maxlength="80" placeholder="z. B. Sonnenblume" autocomplete="off">
+<button id="reload">Seite neu laden</button> <button id="clear">Testwort löschen</button><p id="status" role="status"></p><a href="../use-case-karte/">Zur Use-Case-Karte →</a></main>
+<script>
+const field=document.getElementById('word'),msg=document.getElementById('status'),key='jugendinfos.test.v1';
+function act(fn){try{msg.textContent=fn()}catch{msg.textContent='Kein Speicherzugriff. Prüfe die Website-Einstellungen im Browser.'}}
+act(()=>{field.value=localStorage.getItem(key)||'';return field.value?'Test bestanden. Dein Wort wurde aus diesem Browser geladen.':'Noch kein Testwort gespeichert.'});
+field.oninput=()=>act(()=>{if(!field.value){localStorage.removeItem(key);return 'Testwort gelöscht.'}localStorage.setItem(key,field.value);return 'Lokal gespeichert. Lade die Seite jetzt neu.'});
+document.getElementById('clear').onclick=()=>{field.value='';field.oninput()};
+document.getElementById('reload').onclick=()=>location.reload();
+</script></html>
