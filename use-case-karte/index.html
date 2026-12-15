@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Meine Use-Case-Karte · KI effektiver nutzen</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI",system-ui,sans-serif;--ink:#20203b;--muted:#595c73;--purple:#5b3cc9;--line:#dfdfe9;--lilac:#f1edff;color:var(--ink);background:#f8f8fc}
+body,h1,h2,h3,p,dl,dd{margin:0}button,input,textarea,a{font:inherit;color:inherit}button,a{cursor:pointer}a{color:var(--purple);font-weight:600;text-underline-offset:3px}button{border:none;background:none;padding:0;text-align:left}button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover,a:hover{color:#4524ac;background:#eeeaff}
+:focus-visible{outline:3px solid #8769ed;outline-offset:3px}
+svg{vertical-align:middle;flex:none}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1140px,92%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+.row,.btn,.bar,.brand,nav,.tools{display:flex;align-items:center;gap:10px}.bar,.between{justify-content:space-between}.bar{min-height:74px}.brand{font-weight:750;letter-spacing:-.7px;font-size:1.36rem}.brand small{font-size:.92rem;font-weight:500;letter-spacing:0;border-left:1px solid var(--line);margin-left:7px;padding-left:17px;color:var(--muted)}
+nav{gap:4px;padding:4px;background:#f3f2f8;border-radius:13px}nav a,.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 16px;gap:8px;font-size:.94rem;font-weight:620;line-height:1.4;border-radius:10px}
+nav a{color:var(--muted)}nav a[aria-current]{background:white;box-shadow:0 1px 5px #2920441f;color:var(--purple)}
+.hero{display:flex;align-items:center;justify-content:space-between;background:#e9e5ff;border-radius:22px;overflow:hidden;padding:0 4%;margin:26px 0 24px;min-height:167px;position:relative}
+.hero>div{padding:23px 0;z-index:1}.hero .art{position:absolute;height:191px;right:3.4%;bottom:-10px}
+h1{font-size:clamp(2rem,4vw,2.85rem);line-height:1.15;letter-spacing:-.047em;margin-bottom:9px}
+.hero p{font-size:1.07rem;max-width:580px;color:#43435e}.eyebrow{font-size:.8rem;letter-spacing:.1em;color:var(--purple);font-weight:750;text-transform:uppercase;margin-bottom:8px}
+.layout{display:grid;grid-template-columns:1.22fr 1fr;gap:24px;align-items:start}
+.panel{padding:26px 28px;background:white;border-radius:19px;border:1px solid var(--line);box-shadow:0 3px 8px #20203b04;min-width:0}
+.btn{border:1px solid #dcdbe9;background:white;min-height:43px}.primary,.btn.primary{background:var(--purple);color:white;border-color:transparent}.primary:not(:disabled):hover,.btn.primary:hover{background:#4526b1;color:white}
+.btn.soft{background:var(--lilac);color:var(--purple);border-color:transparent}.btn.soft:hover{background:#e3ddfc}
+.small,small{font-size:.89rem;line-height:1.45;color:var(--muted)}.light{color:var(--muted)}.purple{color:var(--purple)}
+.bare{font-size:.92rem;display:inline-flex;align-items:center;gap:6px;color:var(--purple);font-weight:620;border-radius:6px;padding:4px 2px}
+.steps{display:flex;gap:6px;margin:6px 0 16px}.steps button{flex:1;padding:9px 0;border-radius:3px}.steps button:before{content:"";display:block;background:#e7e5ef;height:6px;border-radius:8px}.steps .filled:before{background:#9082dc}.steps [aria-current]:before{background:var(--purple)}
+h2{font-size:1.43rem;line-height:1.26;letter-spacing:-.035em}h3{font-size:1.07rem;letter-spacing:-.015em}
+#hint{margin:8px 0 15px;color:var(--muted)}
+textarea,input[type=text]{display:block;border:1.5px solid #c9c8da;background:#fefeff;width:100%;border-radius:11px;color:var(--ink);padding:12px 14px;min-width:0;resize:vertical}
+textarea::placeholder,input::placeholder{color:#77798d}
+#answer{min-height:134px}.under{margin:10px 0 0}.notice{font-size:.88rem;color:var(--muted);display:flex;gap:7px;align-items:flex-start;margin:16px 0 0}.notice svg{margin-top:2px;width:17px;height:17px}
+#example{font-size:.95rem;background:#fff7d9;padding:14px 16px;border-radius:10px;margin-top:8px}
+footer{padding:22px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.bottom{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.preview{border-top:4px solid #9178f1;padding-top:21px}
+.preview h2{font-size:1.24rem}.preview .fields{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:17px 0 12px}
+.fields label{font-size:.89rem;font-weight:600;min-width:0}.fields input{padding:8px 10px;margin-top:4px;font-size:1rem;font-weight:400;border-width:1px;border-radius:8px}
+#summary{margin:6px -9px 14px}
+.entry{display:grid;grid-template-columns:35% minmax(0,1fr);gap:8px;padding:8px 9px;width:100%;border-radius:7px;font-size:.94rem;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry+.entry{border-top:1px solid #eeedf4}.entry b{font-weight:630}.entry.active{background:#f2effe;color:#5033bb}.empty{color:#77788b}.tools{flex-wrap:wrap;gap:8px}.tools .btn{flex:auto;padding-inline:11px}
+.option{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer}
+.option:has(input:checked){background:var(--lilac);border-color:var(--purple)}input[type=radio]{accent-color:var(--purple);width:18px;height:18px;flex:none}.option small{display:block}
+#coach p,#finish p,dialog p{margin:10px 0 15px}.instructions{list-style:none;padding:0;counter-reset:number;margin:20px 0}.instructions li{position:relative;padding-left:43px;margin:16px 0;counter-increment:number}
+.instructions li:before{position:absolute;content:counter(number);left:0;top:-2px;color:var(--purple);background:#eee9ff;font-weight:700;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+details{margin-top:18px}summary{cursor:pointer;color:var(--purple);font-weight:600}details textarea{margin:13px 0;font-size:.91rem}
+#transfer textarea{margin:14px 0}#transfer .btn{margin-bottom:10px}.error{color:#a52524}
+dialog{max-width:min(490px,94%);border:0;border-radius:18px;padding:26px;color:inherit}dialog::backdrop{background:#14142f80}dialog textarea{margin-bottom:15px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);padding:13px 21px;color:white;border-radius:10px;width:max-content;max-width:94%;box-shadow:0 6px 30px #1f204828;z-index:5}
+[hidden],#paper{display:none!important}
+@media(max-width:980px){.hero .art{height:160px;right:0}.hero>div{max-width:67%}.layout{grid-template-columns:1.1fr 1fr;gap:15px}.panel{padding:21px 18px}.wrap{width:94%}.brand small{display:none}.entry{grid-template-columns:40% minmax(0,1fr)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{margin:16px 0;min-height:125px}.hero .art{height:125px}.hero p{font-size:1rem}.panel{padding:21px}.bar{min-height:66px}.brand{font-size:1.12rem}.brand svg{width:32px}.wrap{width:92%}.hero h1{font-size:1.85rem}.hero>div{padding:19px 0}.tools .btn{min-height:45px}}
+@media(max-width:590px){.bar{flex-wrap:wrap;padding:11px 0;gap:8px}.brand small{display:block;font-size:.82rem}.brand svg{height:30px}.hero .art{display:none}.hero>div{max-width:none}.hero{padding-inline:19px}.hero h1{font-size:1.75rem}nav{width:100%}nav a{flex:auto;padding:8px 4px;font-size:.9rem}.panel{padding:18px 15px}.btn{padding:10px 12px}.preview .fields{grid-template-columns:1fr}.entry{font-size:.9rem;grid-template-columns:39% minmax(0,1fr)}h2{font-size:1.27rem}.row{flex-wrap:wrap}.notice{font-size:.86rem}footer{gap:7px}.tools .primary{flex-basis:100%}}
+@page{size:A4;margin:16mm}
+@media print{body>*:not(#paper){display:none!important}#paper{display:block!important}body,:root{background:white;color:#1d1935;font:11pt/1.45 "Segoe UI",sans-serif}h1{font-size:23pt;margin:12pt 0 6pt;overflow-wrap:anywhere}.printed{margin-top:14pt;border-top:1px solid #bdb7dc;padding-top:7pt;break-inside:avoid}.printed h3{color:#4a329c;margin-bottom:3pt;break-after:avoid}.printed p,#paper p{white-space:pre-wrap;overflow-wrap:anywhere}.printed p{orphans:2;widows:2}}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#6246dc"/><g stroke="white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17q-5-4-12-3v15q7-1 12 3 5-4 12-3V17m-12 0v15"/><path fill="white" stroke-width="1" d="M29 6q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/></g></svg>Kursraum<small>KI effektiver nutzen</small></div>
+<nav aria-label="Arbeitsweise"><a href="#karte" id="linkForm"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1Z M14 6l4 4"/></svg> Selbst ausfüllen</a><a href="#coach" id="linkCoach"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16a9 9 0 1 1 4 4l-6 2Z M8 10h8m-8 4h5"/></svg> ChatGPT-Coach</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">Jugendarbeit · Meine Arbeitswoche</div><h1 id="headline">Meine Use-Case-Karte</h1><p id="subtitle">Wähle eine Aufgabe aus deinem Alltag. Sieben Fragen helfen dir, einen ersten Schritt zu planen.</p></div><svg class="art" viewBox="0 0 470 265" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" stroke="#9584ee" opacity=".29" stroke-width="1.5"/></pattern><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#252444" opacity=".65"/></pattern></defs>
+<circle cx="258" cy="147" r="170" fill="url(#grid)"/>
+<g stroke="#20203b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M45 231H435" /><path d="M65 241h53m251 0h38" stroke-width="2.5"/>
+<g transform="rotate(9 373 58)"><path d="M337 34h70q14 0 14 14v25q0 14-14 14h-29l-24 18 2-18h-19q-14 0-14-14V48q0-14 14-14Z" fill="#24223e"/><path d="M333 30h70q14 0 14 14v25q0 14-14 14h-29l-24 18 2-18h-19q-14 0-14-14V44q0-14 14-14Z" fill="#fffdf7"/>
+<path fill="#8972ee" d="M364 40q1 14 15 17-14 1-15 17-3-15-16-17 14-3 16-17Z"/><path d="M389 45v14m-7-7h14"/></g>
+<path d="M79 65q3 19 20 21-18 2-20 21-3-19-20-21 17-2 20-21Z" fill="#ffce55"/>
+<path d="M122 44v16m-8-8h16m294 71v14m-7-7h14M42 146v11m-6-5h12" stroke-width="3"/>
+<path d="M179 223v-32q0-48 59-48t61 48v32" fill="#fffdf6"/>
+<path d="M266 162q49 40 75-14l26 14q-35 82-105 34" fill="#8670ed"/>
+<path d="m334 159 32 15m-38-8 32 17m-39-11 30 20" stroke-width="2.5"/>
+<g transform="rotate(15 365 139)"><path d="M351 162q-14-9-18-23-3-9 4-10 5 0 11 8l-1-21q0-12 9-9 4 2 4 12v8-19q1-12 10-8 4 2 3 12v15l3-14q3-10 10-6 4 2 2 13l-2 13 3-7q4-8 10-3 4 4 0 14-5 18-21 26Z" fill="#fffdf8"/><path d="M345 136q19 1 19 14" stroke-width="2.5"/><path d="M345 157h34v12h-34z" fill="#54dcb0"/></g>
+<g transform="rotate(-7 232 115)">
+<path d="M232 66V40"/><circle cx="232" cy="34" r="9" fill="#ffcb50"/>
+<path d="M154 111q1-60 77-60t78 60" stroke-width="12"/><path d="M154 111q1-60 77-60t78 60" stroke-width="5" stroke="#8f77ff"/>
+<rect x="154" y="61" width="156" height="108" rx="46" fill="#fffdf7"/>
+<path d="M172 150q17 11 65 9 59 0 68-34-4 42-49 42h-55q-19-1-29-17" stroke="none" fill="#c7b9ff"/>
+<rect x="171" y="83" width="120" height="64" rx="30" fill="#21223f"/>
+<path d="M198 115q6-17 14 0m35 0q7-17 14 0" stroke="#96ffce" stroke-width="5"/>
+<path d="M222 124q8 11 16 0" stroke="#fff" stroke-width="3.5"/>
+<path d="M192 125h9m57 0h9" stroke="#ffa5a1" stroke-width="5"/>
+<rect x="141" y="95" width="23" height="46" rx="10" fill="#8c75fa"/><rect x="299" y="95" width="23" height="46" rx="10" fill="#8c75fa"/>
+<path d="M308 141q0 23-38 17"/><rect x="257" y="152" width="21" height="10" rx="5" fill="#282646"/></g>
+<path d="M92 146h147q7 0 9 8l19 69H116l-30-69q-2-8 6-8Z" fill="#24243e"/>
+<path d="M83 146h148q7 0 9 8l19 69H108l-30-69q-2-8 5-8Z" fill="#a38afc"/>
+<path d="M91 165l22 52h113" stroke="#cfc4ff" stroke-width="4"/>
+<path d="M164 166q3 15 18 17-14 3-14 17-4-14-19-17 14-3 15-17Z" fill="#fffefb" stroke-width="2.7"/>
+<rect x="105" y="220" width="199" height="11" rx="5" fill="#fffdf7"/>
+<path d="M356 194h11q16 0 12 13-3 9-23 8" stroke-width="10"/><path d="M356 194h11q16 0 12 13-3 9-23 8" stroke="#ffcf4c" stroke-width="4"/>
+<path d="M316 186h47l-3 34q-1 11-11 11h-19q-10 0-11-11Z" fill="#ffcf4c"/>
+<path d="M326 195l2 18" stroke="#fff6c4"/><path d="M337 200v4m12-4v4m-12 6q6 8 12 0" stroke-width="2.6"/>
+<path d="M130 105l-10-10m4 23-14-4m28-18-5-13M407 162l10-6m-13 18 12 3" stroke-width="3"/>
+</g></svg>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px"><span class="small" id="saveNote" role="status"></span> <button class="bare" id="eraseDraft">Entwurf löschen</button></div><div class="layout" id="formArea">
+<section class="panel" id="editor" aria-label="Karte ausfüllen">
+<div class="row between"><b id="progress" class="purple"></b><span id="completed" class="small"></span></div>
+<div class="steps" id="steps"></div>
+<div id="question">
+<h2 id="heading" tabindex="-1"></h2>
+<p id="hint"></p>
+<textarea id="answer" aria-labelledby="heading" aria-describedby="hint" rows="4" placeholder="Stichworte reichen …"></textarea>
+<div role="radiogroup" id="choices" aria-labelledby="heading"></div>
+<div class="row between under"><button class="bare" id="showExample" aria-expanded="false" aria-controls="example"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z M10 21h4"/></svg> <span id="exLabel">Beispiel anzeigen</span></button><button class="bare" id="skip">Überspringen</button></div>
+<p id="example" hidden></p>
+</div>
+<div id="finish" hidden><h2 tabindex="-1" id="doneTitle">Deine Karte im Überblick</h2><p id="result"></p>
+<p>Wählt in der Gruppe eine Karte für das Plenum aus. Ihr habt eine Minute. Was kostet Zeit, wer profitiert und was soll aus eurem Material entstehen?</p>
+<button class="btn soft" id="see">Zur Vorschau</button></div>
+<div class="row between bottom"><button class="btn" id="back">Zurück</button><button class="btn primary" id="next">Weiter</button></div>
+<p class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5Z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg>Bitte lass Namen von Jugendlichen und vertrauliche Angaben weg. Die Karte bleibt nur in diesem Tab. Sichere sie vor dem Schließen oder Neuladen.</p>
+</section>
+<section class="panel preview" id="preview" aria-label="Kartenvorschau">
+<div class="row between"><h2 tabindex="-1" id="previewTitle">Vorschau</h2><button class="bare" id="fresh"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Neue Karte</button></div>
+<div class="fields"><label>Titel der Karte<input id="title" type="text" placeholder="Kurzer Titel" autocomplete="off"></label><label>Kürzel / Einrichtung<input id="org" type="text" placeholder="Optional" autocomplete="off"></label></div>
+<div id="summary"></div>
+<div class="tools"><button id="copy" class="btn primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h13v13H8Z M4 16H3V3h13v1"/></svg> Karte kopieren</button><button id="pdf" class="btn" title="Im Druckdialog als PDF speichern"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5 M6 18H3V8h18v10h-3 M6 14h12v7H6Z M17 11h1"/></svg> PDF</button><button id="txt" class="btn" title="Als Textdatei herunterladen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Z M14 2v6h5 M9 12h6m-6 4h5"/></svg> TXT</button></div>
+<p class="small" style="margin-top:12px">Kopiere deine Karte ins gemeinsame Kursdokument (Link von der Kursleitung). Für ein PDF wähle im Druckdialog „Als PDF speichern“.</p>
+</section></div>
+<div class="layout" id="coach" hidden>
+<section class="panel"><h2>So startest du den Dialog</h2>
+<ol class="instructions"><li>Öffne den Coach in ChatGPT. Falls der Starttext fehlt, kopiere ihn unten und sende ihn in einem neuen Chat.</li>
+<li>Antworte in Stichworten. Mit „offen“ lässt du eine Frage aus. Mit „Karte zeigen“ kannst du jederzeit einen Zwischenstand anfordern.</li>
+<li>Kopiere den fertigen Textblock direkt ins gemeinsame Kursdokument (Link von der Kursleitung) oder füge ihn hier ein, um ein PDF oder eine Textdatei zu erstellen.</li></ol>
+<div class="tools"><a class="btn primary" id="launch" target="_blank" rel="noopener noreferrer" href="#"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16a9 9 0 1 1 4 4l-6 2Z M8 10h8m-8 4h5"/></svg> Coach in ChatGPT öffnen</a><button class="btn" id="copyPrompt"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h13v13H8Z M4 16H3V3h13v1"/></svg> Starttext kopieren</button></div>
+<p class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5Z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg>Der Link übergibt nur den Starttext an ChatGPT. Im Chat gibst du deine Antworten an ChatGPT weiter. Lass personenbezogene und interne Angaben weg.</p>
+<details><summary>Starttext ansehen und bearbeiten</summary><textarea id="prompt" rows="12" aria-label="Starttext für ChatGPT">Du bist mein Use-Case-Coach für die Jugendarbeit in Österreich. Duze mich. Beginne mit „Bitte keine echten Namen oder vertraulichen Falldaten.“ Stell dann nur Frage 1. Immer eine Frage pro Nachricht, kurz, mit Nummer von 7. Warte auf mich. Akzeptiere Stichworte und „offen“. Überspringe Beantwortetes. Bei Bedarf eine Rückfrage. Keine Lösung vorgeben. Sensible Details nicht wiederholen.
+1 Aufgabe: Was kostete letzte Woche Zeit oder blieb liegen?
+2 Wer profitiert: Für wen würde sich was verbessern?
+3 Input: Was hast du schon?
+4 Output: Was soll konkret entstehen?
+5 Stufe: Erkläre kurz 1 Prompt und Vorlage, 2 persönlicher Assistent mit Dateien, 3 Teamlösung oder Automatisierung. Frag, was passen könnte. Offen ist okay.
+6 Erster Schritt: Was testest du diese Woche?
+7 Ohne KI: Geht es ohne KI einfacher? Was prüfst oder entscheidest du selbst?
+Danach oder bei „Karte zeigen“ gib einen kopierbaren Textblock aus. Genau eine Zeile pro Label, Doppelpunkt und knappe Antwort. Nur den Titel selbst formulieren. Nichts erfinden. Lücken als „offen“. Stufe nur 1, 2, 3 oder offen.
+Titel:
+Aufgabe:
+Wer profitiert:
+Input:
+Output:
+Stufe:
+Erster Schritt:
+Ohne KI:
+Biete danach Korrekturen an. Gib bei Änderungen die Karte erneut aus. Bei „Neue Karte“ starte ohne alte Antworten.</textarea><button class="bare" id="resetPrompt">Original wiederherstellen</button></details>
+</section>
+<section class="panel preview" id="transfer"><h2>Aus dem Chat zur Karte</h2><p class="light">Füge hier nur die fertige Karte mit den acht Zeilen von „Titel“ bis „Ohne KI“ ein.</p>
+<textarea id="paste" rows="9" aria-label="Karte aus ChatGPT" placeholder="Titel: …&#10;Aufgabe: …&#10;Wer profitiert: …&#10;Input: …&#10;Output: …&#10;Stufe: …&#10;Erster Schritt: …&#10;Ohne KI: …"></textarea>
+<button id="import" class="btn primary">Karte übernehmen</button><div id="issue" class="error" role="alert"></div><div class="small">Du kannst die Karte danach prüfen und bearbeiten.</div></section>
+</div>
+<footer><span class="small">Online-Kurs für die Jugendarbeit · KI effektiver nutzen</span><button class="bare" id="help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0 M12 11v6 M12 7v.5"/></svg> Anleitung &amp; Datenschutz</button></footer></main>
+<dialog id="modal" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><p id="dialogText"></p><textarea id="manual" hidden readonly rows="8" aria-label="Text zum Kopieren"></textarea><div class="tools"><button class="btn" id="cancel">Abbrechen</button><button class="btn primary" id="ok">Weiter</button></div></dialog>
+<div id="toast" role="status" hidden></div><article id="paper"></article>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const questions=[
+['Aufgabe','Was hat dich letzte Woche Zeit gekostet?','Denk an etwas, das sich oft wiederholt oder für das dir die Zeit gefehlt hat.','Jeden Montag suche ich unser Wochenprogramm aus mehreren Nachrichten zusammen. Änderungen übersehe ich leicht.'],
+['Wer profitiert','Für wen würde sich etwas verbessern?','Was wäre für Jugendliche, dein Team oder dich konkret anders?','Jugendliche sehen auf einen Blick, was wann stattfindet. Das Team muss seltener falsche Uhrzeiten korrigieren.'],
+['Input','Was hast du schon zur Verfügung?','Denk an Vorlagen, Notizen, Kalender oder öffentliches Material. Beschreibe sie, ohne reale Falldaten einzufügen.','Den Veranstaltungskalender, die Öffnungszeiten und die Vorlage für unseren Wochenpost.'],
+['Output','Was soll am Ende vorliegen?','Beschreibe Format, Umfang und woran du ein gutes Ergebnis erkennst.','Ein kurzer WhatsApp-Text mit Wochentag, Uhrzeit und Ort je Termin. Unbestätigte Angaben stehen separat zur Prüfung.'],
+['Stufe','Welche Stufe könnte passen?','Wähle die einfachste Lösung, die für deine Aufgabe reichen könnte. Du kannst die Entscheidung offenlassen.','Stufe 1 reicht für einen ersten Test. Die Angaben ändern sich jede Woche, der Aufbau bleibt gleich.'],
+['Erster Schritt','Was testest du diese Woche?','Was kannst du mit wenig Aufwand ausprobieren? Woran merkst du, ob es dir hilft?','Ich nehme das veröffentlichte Programm der Vorwoche und vergleiche Zeitaufwand und Fehler mit meiner bisherigen Arbeitsweise.'],
+['Ohne KI','Ginge es auch ohne KI einfacher?','Was hilft schon ohne KI? Wo wäre KI nützlich und was entscheidest oder prüfst du selbst?','Eine gemeinsame Terminliste löst das Hauptproblem. Für den Text kann ich KI testen. Ich prüfe alle Termine und gebe die Nachricht frei.']
+];
+const levels=['1 – Prompt und Vorlage','2 – Persönlicher Assistent','3 – Teamlösung oder Automatisierung','Noch offen'];
+const desc=['Einen guten Arbeitsauftrag mehrfach verwenden.','Ein Projekt mit festen Anweisungen und Dateien nutzen.','Eine Wissensbasis teilen oder wiederkehrende Abläufe verbinden.','Gemeinsam einordnen oder zuerst ohne KI testen.'];
+let answers=questions.map(()=>''),step=0,timer;
+const docTitle=()=>$('title').value.trim()||'Meine Use-Case-Karte';
+const nonempty=()=>answers.some(a=>a.trim())||$('org').value.trim()||$('title').value.trim();
+const lines=()=>questions.map((q,i)=>[q[0],answers[i].trim()||'offen']);
+function output(){return ['Titel: '+docTitle(),...($('org').value.trim()?['Kürzel / Einrichtung: '+$('org').value.trim()]:[]),...lines().map(([l,v])=>l+': '+v)].join('\n')}
+function node(tag,t,cls){const n=document.createElement(tag);n.textContent=t;if(cls)n.className=cls;return n}
+function notify(text){clearTimeout(timer);$('toast').textContent=text;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3600)}
+function modal(title,text,action,cb,content){
+ $('dialogTitle').textContent=title;$('dialogText').textContent=text;$('cancel').hidden=!cb;$('ok').textContent=action;
+ $('manual').hidden=!content;$('manual').value=content||'';$('ok').onclick=()=>{$('modal').close();if(cb)cb()};$('modal').showModal();if(content){$('manual').focus();$('manual').select()}
+}
+$('cancel').onclick=()=>$('modal').close();
+$('help').onclick=()=>modal('So arbeitest du mit der Karte','Erstelle maximal zwei Karten, jeweils eine pro Aufgabe. Über die sieben Balken oder die Vorschau kannst du Antworten ändern. Kopiere oder speichere jede Karte vor dem Neustart. Das Formular sendet keine Antworten an einen Server und speichert die aktuelle Karte automatisch in diesem Browser, sofern der Speicher verfügbar ist. Auf gemeinsam genutzten Geräten nach dem Export den Entwurf löschen. Beim Öffnen des Coaches wird der Starttext an ChatGPT übermittelt. Beim Einfügen ins Gruppendokument können andere mit Zugriff deine Karte lesen. Nutze im Chat nur anonymisierte Beispiele.','Verstanden');
+function route(){
+ const coach=location.hash==='#coach';
+ $('coach').hidden=!coach;$('formArea').hidden=coach;
+ $('headline').textContent=coach?'Mein Use-Case-Coach':'Meine Use-Case-Karte';
+ $('subtitle').textContent=coach?'Lass dich in einem eigenen Chat Schritt für Schritt durch die sieben Fragen begleiten.':'Wähle eine Aufgabe aus deinem Alltag. Sieben Fragen helfen dir, einen ersten Schritt zu planen.';
+ $('linkCoach').removeAttribute('aria-current');$('linkForm').removeAttribute('aria-current');$(coach?'linkCoach':'linkForm').setAttribute('aria-current','page');
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+questions.forEach((q,i)=>{
+ const b=node('button','');b.type='button';b.title=(i+1)+'. '+q[0];b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('steps').append(b);
+ const row=node('button','','entry');row.append(node('b',q[0]),node('span',''));row.onclick=()=>go(i);$('summary').append(row)
+});
+levels.forEach((v,i)=>{
+ const label=node('label','','option'),radio=node('input',''),group=node('span','');radio.type='radio';radio.name='level';radio.value=v;
+ group.append(node('b',v),node('small',desc[i]));label.append(radio,group);$('choices').append(label);radio.onchange=()=>{answers[4]=v;update()}
+});
+function update(){
+ saveDraft();
+ const count=answers.filter(v=>v.trim()).length;
+ $('completed').textContent=count+' von 7 ausgefüllt';
+ questions.forEach((q,i)=>{
+  const b=$('steps').children[i],row=$('summary').children[i],value=answers[i].trim();
+  b.className=value?'filled':'';if(step===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  b.setAttribute('aria-label',b.title+(value?', ausgefüllt':', offen'));
+  row.className='entry'+(i===step?' active':'');row.lastChild.textContent=value||'–';row.lastChild.className=value?'':'empty';
+  row.setAttribute('aria-label',q[0]+' bearbeiten: '+(value||'offen'));
+ });
+ $('skip').hidden=step===7||!!answers[step]?.trim();
+ $('result').textContent=(count===7?'Alle sieben Felder sind ausgefüllt. ':'Noch offen: '+questions.filter((q,i)=>!answers[i].trim()).map(q=>q[0]).join(', ')+'. ')+ 'Gib der Karte einen Titel. Prüfe deine Antworten und sichere die Karte, bevor du eine weitere beginnst.';
+ for(const id of ['copy','pdf','txt'])$(id).disabled=!nonempty();
+}
+function go(i,focus=true){
+ step=i;const done=step===7;
+ $('question').hidden=done;$('finish').hidden=!done;$('progress').textContent=done?'Abschluss':'Frage '+(i+1)+' von 7';
+ $('back').disabled=!i;$('next').textContent=done?'Neue Karte':i===6?'Zur Übersicht':'Weiter';
+ if(!done){
+  const q=questions[i];$('heading').textContent=q[1];$('hint').textContent=q[2];$('answer').hidden=i===4;$('choices').hidden=i!==4;
+  $('answer').value=answers[i];document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=r.value===answers[4]);
+  $('example').textContent=q[3];example(false)
+ }
+ update();
+ if(focus){$(done?'doneTitle':'heading').focus({preventScroll:true});$('editor').scrollIntoView({block:'nearest'})}
+}
+function example(open){$('example').hidden=!open;$('exLabel').textContent=open?'Beispiel ausblenden':'Beispiel anzeigen';$('showExample').setAttribute('aria-expanded',String(open))}
+$('showExample').onclick=()=>example($('example').hidden);
+$('answer').oninput=e=>{answers[step]=e.target.value;update()};
+$('title').oninput=$('org').oninput=update;
+$('back').onclick=()=>go(Math.max(0,step-1));$('next').onclick=$('skip').onclick=()=>step===7?fresh():go(step+1);
+$('see').onclick=()=>{$('title').focus();$('preview').scrollIntoView({block:'nearest'})};
+function fresh(){
+ function reset(){answers=questions.map(()=>'');$('title').value=$('org').value=$('paste').value=$('issue').textContent='';go(0)}
+ if(nonempty())modal('Neue Karte beginnen?','Die bisherigen Eingaben werden gelöscht. Hast du deine Karte kopiert oder gespeichert?','Neue Karte beginnen',reset);else reset()
+}
+$('fresh').onclick=fresh;
+async function copyText(str,msg){
+ try{await navigator.clipboard.writeText(str);notify(msg)}catch{
+ let area=node('textarea','');area.value=str;area.style='position:fixed;top:0;left:-2000px;';document.body.append(area);area.select();let ok=false;
+ try{ok=document.execCommand('copy')}catch{}area.remove();if(ok)notify(msg);else modal('Text kopieren','Markiere den Text und wähle „Kopieren“ oder drücke Strg+C bzw. ⌘+C.','Schließen',null,str)
+ }}
+$('copy').onclick=()=>copyText(output(),'Karte kopiert. Du kannst sie jetzt einfügen.');
+$('txt').onclick=()=>{
+ const link=document.createElement('a');link.download=(docTitle().replace(/[^a-zA-Z0-9äöüÄÖÜß_-]+/g,'-').slice(0,70)||'Use-Case-Karte')+'.txt';
+ link.href=URL.createObjectURL(new Blob(['\ufeff'+output().replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}));
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+};
+function paper(){
+ const out=$('paper');out.replaceChildren(node('div','KI effektiver nutzen  /  Use-Case-Karte','eyebrow'),node('h1',docTitle()),node('p',$('org').value.trim()));
+ lines().forEach(([l,v],i)=>{const part=node('section','','printed');part.append(node('h3',(i+1)+'. '+l),node('p',v));out.append(part)})
+}
+window.addEventListener('beforeprint',paper);$('pdf').onclick=()=>{paper();window.print()};
+const prompt0=$('prompt').value;
+function refreshLink(){$('launch').href='https://chatgpt.com/?q='+encodeURIComponent($('prompt').value.trim())}
+$('prompt').oninput=refreshLink;$('resetPrompt').onclick=()=>{$('prompt').value=prompt0;refreshLink()};refreshLink();
+$('copyPrompt').onclick=()=>copyText($('prompt').value,'Starttext kopiert. Füge ihn in einen neuen Chat ein.');
+function parseCard(text){
+ const labels=['Titel',...questions.map(q=>q[0])],data={};
+ for(let line of text.split(/\r?\n/)){
+  line=line.trim().replace(/^(?:[-•>]\s*|\d+[.)]\s*)/,'').replace(/\*\*/g,'');const k=line.indexOf(':');if(k<0)continue;
+  const label=labels.find(x=>x.toLowerCase()===line.slice(0,k).trim().toLowerCase());
+  if(label){if(Object.hasOwn(data,label))throw Error('Bitte füge jeweils nur eine Karte ein.');data[label]=line.slice(k+1).trim()}
+ }
+ const missing=labels.filter(l=>!Object.hasOwn(data,l));if(missing.length)throw Error('Prüfe die Zeilen mit diesen Überschriften: '+missing.join(', ')+'.');
+ const values=questions.map(q=>data[q[0]]);const tier=values[4].match(/^(?:Stufe\s*)?([123])\b/i);
+ if(!tier&&!/^(?:noch )?offen$|^$/i.test(values[4]))throw Error('Trage bei „Stufe“ 1, 2, 3 oder offen ein.');
+ values[4]=tier?levels[+tier[1]-1]:levels[3];return {title:data.Titel,values}
+}
+$('import').onclick=()=>{
+ $('issue').textContent='';let card;
+ try{card=parseCard($('paste').value)}catch(err){$('issue').textContent=err.message;return}
+ function apply(){$('title').value=card.title;$('org').value='';answers=card.values;location.hash='karte';route();go(7,false);$('paste').value='';notify('Karte übernommen. Prüfe bitte die Vorschau.')}
+ if(nonempty())modal('Aktuelle Karte ersetzen?','Beim Übernehmen gehen die bisherigen Eingaben im Formular verloren. Sichere sie zuerst.','Karte ersetzen',apply);else apply()
+};
+
+const draftKey='jugendinfos.use-case-karte.v1';
+function saveDraft(){
+ try{
+  if(nonempty()) localStorage.setItem(draftKey,JSON.stringify({answers,step,title:$('title').value,org:$('org').value}));
+  else localStorage.removeItem(draftKey);
+  $('saveNote').textContent=nonempty()?'Karte in diesem Browser gespeichert.':'Diese Karte wird automatisch in diesem Browser gespeichert.';
+ }catch{$('saveNote').textContent='Speicherung fehlgeschlagen. Als TXT oder PDF sichern. Ein älterer Stand kann im Browser verbleiben.'}
+}
+try{
+ const d=JSON.parse(localStorage.getItem(draftKey));
+ if(d && Array.isArray(d.answers)&&d.answers.length===questions.length&&d.answers.every(v=>typeof v==='string')&&typeof d.title==='string'&&typeof d.org==='string'){
+  answers=d.answers;$('title').value=d.title;$('org').value=d.org;
+  if(Number.isInteger(d.step)&&d.step>=0&&d.step<=7)step=d.step;
+ }
+}catch{}
+$('eraseDraft').onclick=()=>modal('Entwurf löschen?','Deine Karte und der eingefügte Chattext werden aus diesem Formular entfernt. Exportierte Dateien bleiben erhalten.','Löschen',()=>{
+ answers=questions.map(()=>'');$('title').value=$('org').value=$('paste').value=$('issue').textContent='';$('paper').replaceChildren();$('manual').value='';go(0,false)
+});
+go(step,false);route();
+</script></body></html>
